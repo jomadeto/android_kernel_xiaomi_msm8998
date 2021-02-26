@@ -908,8 +908,6 @@ QDF_STATUS hdd_softap_rx_packet_cbk(void *context, qdf_nbuf_t rxBuf)
 		}
 	}
 
-	hdd_dhcp_indication(pAdapter, staid, skb, QDF_RX);
-
 	if (qdf_unlikely(qdf_nbuf_is_ipv4_eapol_pkt(skb) &&
 			 qdf_mem_cmp(qdf_nbuf_data(skb) +
 				     QDF_NBUF_DEST_MAC_OFFSET,
@@ -917,6 +915,7 @@ QDF_STATUS hdd_softap_rx_packet_cbk(void *context, qdf_nbuf_t rxBuf)
 				     QDF_MAC_ADDR_SIZE)))
 		return QDF_STATUS_E_FAILURE;
 
+	hdd_dhcp_indication(pAdapter, staid, skb, QDF_RX);
 	hdd_event_eapol_log(skb, QDF_RX);
 	qdf_dp_trace_log_pkt(pAdapter->sessionId, skb, QDF_RX);
 	DPTRACE(qdf_dp_trace(skb,
