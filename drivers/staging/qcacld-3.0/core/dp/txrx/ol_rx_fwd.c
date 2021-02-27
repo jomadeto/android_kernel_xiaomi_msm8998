@@ -1,5 +1,8 @@
 /*
- * Copyright (c) 2011, 2014-2018, 2021 The Linux Foundation. All rights reserved.
+ * Copyright (c) 2011, 2014-2017, 2021 The Linux Foundation. All rights reserved.
+ *
+ * Previously licensed under the ISC license by Qualcomm Atheros, Inc.
+ *
  *
  * Permission to use, copy, modify, and/or distribute this software for
  * any purpose with or without fee is hereby granted, provided that the
@@ -211,8 +214,7 @@ ol_rx_fwd_check(struct ol_txrx_vdev_t *vdev,
 								 rx_desc);
 
 			if (vdev->opmode == wlan_op_mode_ap &&
-			    __qdf_nbuf_data_is_ipv4_eapol_pkt(
-						   qdf_nbuf_data(msdu) + off) &&
+			    qdf_nbuf_is_ipv4_eapol_pkt(msdu) &&
 			    qdf_mem_cmp(qdf_nbuf_data(msdu) +
 					QDF_NBUF_DEST_MAC_OFFSET,
 					vdev->mac_addr.raw,
